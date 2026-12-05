@@ -56,9 +56,7 @@ function kd(e: KeyboardEvent) {
 }
 
 watch(messages, sb, { deep: true })
-onMounted(() => {
-  if (import.meta.env.VITE_PRINTER_HOST) connect()
-})
+onMounted(connect)
 </script>
 
 <template>

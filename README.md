@@ -36,7 +36,7 @@ npm install
 cp .env.example .env
 ~~~
 
-Set `VITE_PRINTER_HOST` in the project’s `.env` to your printer’s LAN IP or local hostname. Find the IP under **Settings → Network** on the printer. Use the bare address, without `http://` or a port:
+For local development and SSH deployment, set `VITE_PRINTER_HOST` in the project’s `.env` to your printer’s LAN IP or local hostname. Find the IP under **Settings → Network** on the printer. Use the bare address, without `http://` or a port:
 
 ~~~dotenv
 VITE_PRINTER_HOST=192.168.1.50
@@ -54,6 +54,7 @@ npm run deploy
 
 - **First install?** Follow the [one-time nginx setup](docs/printer-setup.md#one-time-nginx-setup), then open `http://<printer-ip>:4408`.
 - **Updating?** Just `git pull` and run the command again. It replaces only the dashboard files and does not edit nginx or reboot the printer.
+- **Printer IP changed?** Open K2Dash at the new address. The printer-hosted dashboard connects to the hostname in the browser URL. Update `.env` for future deploys and local development, but there’s no need to rebuild just because the IP changed.
 - **Want to install it as an app?** See [PWA setup](docs/printer-setup.md#install-as-an-app). Chrome’s PWA install promotion doesn’t work on ordinary LAN HTTP.
 
 ## Using the dashboard

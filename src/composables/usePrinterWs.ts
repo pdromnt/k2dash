@@ -163,7 +163,7 @@ function connect() {
     })
     return
   }
-  if (import.meta.env.VITE_PRINTER_HOST) socket.connect()
+  socket.connect()
 }
 
 export function usePrinterWs() {

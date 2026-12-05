@@ -70,11 +70,13 @@ The service worker can keep the previously loaded dashboard shell available duri
 
 ## Connection reference
 
-Only `VITE_PRINTER_HOST` is normally required. Vite proxies printer traffic in development; production builds connect directly unless proxy mode is enabled.
+Vite proxies printer traffic in development. A production build normally connects to the hostname in the dashboard URL, using the printer service ports below. If the printer’s LAN address changes, open K2Dash at the new address. If you host K2Dash separately, use the host override for direct HTTP connections or enable proxy mode and provide the [same-origin routes](#install-as-an-app).
 
 | Setting in `.env` | Default | Used for |
 | --- | --- | --- |
-| `VITE_PRINTER_HOST` | Required | LAN IP or mDNS hostname; also the SSH deploy destination |
+| `VITE_PRINTER_HOST` | Required for deploy | Printer address for the SSH deploy script and Vite proxy; not used by the browser |
+| `VITE_PRINTER_HOST_OVERRIDE` | Dashboard URL hostname | Printer hostname or IP for a separately hosted production build that connects directly |
+| `VITE_PRINTER_PROXY` | `false` | Use same-origin `/api` routes instead of direct connections in production |
 | `VITE_API_PORT` | `7125` | Moonraker files, history, configuration, Klipper restarts, Console output and command help |
 | `VITE_WEBCAM_PORT` | `8000` | Native Creality WebRTC signaling |
 | `VITE_UPLOAD_PORT` | `80` | Native Creality G-code uploads |

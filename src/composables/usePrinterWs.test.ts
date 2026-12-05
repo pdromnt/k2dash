@@ -7,10 +7,12 @@ class FakeSocket {
   static OPEN = 1
   static CONNECTING = 0
   static instance: FakeSocket
+  readonly url: string
   readyState = 0
   sent: Array<Record<string, unknown>> = []
   handlers = new Map<string, Array<(event: { data: string }) => void>>()
-  constructor() {
+  constructor(url: string) {
+    this.url = url
     FakeSocket.instance = this
   }
   addEventListener(name: string, handler: (event: { data: string }) => void) {
@@ -31,8 +33,13 @@ class FakeSocket {
 beforeEach(() => {
   vi.resetModules()
   vi.useFakeTimers()
-  vi.stubEnv('VITE_PRINTER_HOST', '192.0.2.1')
-  vi.stubGlobal('window', { location: { host: 'localhost:5173' } })
+  vi.stubEnv('DEV', false)
+  vi.stubEnv('VITE_PRINTER_HOST', '')
+  vi.stubEnv('VITE_PRINTER_HOST_OVERRIDE', '')
+  vi.stubEnv('VITE_PRINTER_PROXY', '')
+  vi.stubGlobal('window', {
+    location: { hostname: '192.0.2.33', host: '192.0.2.33:4408', protocol: 'http:' },
+  })
   vi.stubGlobal('WebSocket', FakeSocket)
   vi.stubGlobal(
     'fetch',
@@ -50,6 +57,12 @@ afterEach(() => {
 })
 
 describe('native printer transport', () => {
+  it('opens the printer socket even when no build-time host is configured', async () => {
+    const { usePrinterWs } = await import('./usePrinterWs')
+    usePrinterWs().connect()
+    expect(FakeSocket.instance.url).toBe('ws://192.0.2.33:9999')
+  })
+
   it('uses the native model ID and preserves it across partial status frames', async () => {
     const { usePrinterWs } = await import('./usePrinterWs')
     const { usePrinterStore } = await import('@/stores/printer')
